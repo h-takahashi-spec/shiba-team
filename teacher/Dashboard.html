@@ -1,0 +1,104 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><base target="_blank">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf7f0;color:#352b23;font:15px/1.65 system-ui,sans-serif}header{background:white;border-bottom:1px solid #e8e1d6}main,.bar{max-width:1160px;margin:auto;padding:24px}.bar,.row,nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.bar{padding-block:12px}.bar svg{width:54px}.bar b{font-size:20px}small,.muted{color:#786959}a{color:#176257;font-weight:600}button,input,textarea,select{border:1px solid #dbd2c5;border-radius:10px;font:inherit;background:white;color:inherit;padding:9px 14px;max-width:100%}button{cursor:pointer;font-weight:650}button:hover{border-color:#b7541f;color:#a34517}button.active,.primary,.primary:hover{background:#22594f;color:white;border-color:#22594f}button:disabled{opacity:.55}nav{gap:6px;margin:20px 0}nav button{background:transparent;border-color:transparent}h1{font-size:26px;line-height:1.4;margin:6px 0}h2{font-size:19px;margin:0}#cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:22px 0}.card,section,form{border-radius:19px;background:white;border:1px solid #e8e1d6;padding:20px}.card:first-child{background:#ffe4c4;border-color:#f5d9b9}.card strong{display:block;font-size:32px;line-height:1.5}progress{width:100%;accent-color:#277769;height:10px}.end{margin-left:auto}.scroll{overflow:auto;margin-top:18px}table{border-collapse:collapse;width:100%;text-align:left;font-size:14px}th,td{padding:14px 12px;border-bottom:1px solid #eee7db;min-width:94px;max-width:300px;overflow-wrap:anywhere}th{background:#fbf7ee;white-space:nowrap;color:#716253}td button{padding:5px 10px;white-space:nowrap}.tag{display:inline-block;background:#e0f3e9;color:#175c49;border-radius:16px;font-size:13px;padding:3px 10px;white-space:nowrap}.warn{background:#ffebd7;color:#923a18}.empty{text-align:center;padding:40px 8px;color:#796752}.empty svg{display:block;width:90px;margin:auto}dialog{border:0;border-radius:19px;padding:0;width:min(540px,95vw);color:inherit}dialog::backdrop{background:#251b145c}label{display:block;font-weight:600;margin:14px 0}label>*{display:block;width:100%;margin-top:4px;font-weight:400}textarea{min-height:120px}#settings{max-width:680px;margin:auto}#notice{color:#983b19;white-space:pre-wrap}#notice:empty{display:none}#notice:not(:empty){background:#fff0d9;border-radius:12px;padding:12px}.note{white-space:pre-wrap;overflow-wrap:anywhere}#modalError{color:#a23819}.danger{color:#a23819}button:focus-visible{outline:3px solid #d88748}
+@media(max-width:740px){#cards{grid-template-columns:1fr 1fr;gap:8px}main,.bar,.card,section{padding:13px}.bar b{font-size:17px}.bar svg{width:42px}nav button{padding:7px 9px}.card strong{font-size:26px}h1{font-size:22px}}
+</style></head><body>
+<header><div class="bar"><span id="dog"><svg viewBox="0 0 204 200" class="shiba shiba-head" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><g transform="translate(100 110) rotate(0) scale(1.5)">
+    <path d="M-46-14C-52-38-48-60-41-63C-34-65-18-52-12-42Z M46-14C52-38 48-60 41-63C34-65 18-52 12-42Z" fill="#E8A055"></path>
+    <path d="M-40-30C-43-43-41-52-38-53C-33-53-26-46-22-40Z M40-30C43-43 41-52 38-53C33-53 26-46 22-40Z" fill="#F2B8A0"></path>
+    <path d="M0-46C32-46 50-28 53-2C56 24 34 42 0 42C-34 42-56 24-53-2C-50-28-32-46 0-46Z" fill="#E8A055"></path>
+    <path d="M-53 2C-44-4-32-1-25 7C-20 0-12-6 0-6C12-6 20 0 25 7C32-1 44-4 53 2C54 26 33 42 0 42C-33 42-54 26-53 2Z" fill="#FFF7EA"></path>
+    <ellipse cx="-20" cy="-23" rx="7" ry="4.5" fill="#FFF7EA" transform="rotate(-14-20-23)"></ellipse><ellipse cx="20" cy="-23" rx="7" ry="4.5" fill="#FFF7EA" transform="rotate(14 20-23)"></ellipse>
+    <ellipse cx="-36" cy="15" rx="8" ry="5" fill="#F6A58F" opacity=".65"></ellipse><ellipse cx="36" cy="15" rx="8" ry="5" fill="#F6A58F" opacity=".65"></ellipse>
+    <ellipse cx="-22" cy="-5" rx="5.4" ry="6.6" fill="#43291B"></ellipse><ellipse cx="22" cy="-5" rx="5.4" ry="6.6" fill="#43291B"></ellipse><circle cx="-20" cy="-8" r="2" fill="#fff"></circle><circle cx="24" cy="-8" r="2" fill="#fff"></circle>
+    
+    <path d="M-13 14Q-7 21 0 14Q7 21 13 14" fill="none" stroke="#43291B" stroke-width="3" stroke-linecap="round"></path>
+    <path d="M-7 4Q0 1 7 4Q7 11 0 13Q-7 11-7 4Z" fill="#43291B"></path></g></svg></span><b>しばチーム</b><span class="tag">教員専用</span><a id="sheet" class="end" hidden>管理シート ↗</a><button id="reload">再読込</button></div></header>
+<main><div class="row"><div><small id="course"></small><h1>授業ダッシュボード</h1></div><small class="end" id="stamp"></small></div>
+<div id="notice" role="status">授業データを読み込んでいます…</div><div id="cards"></div><nav></nav>
+<section hidden id="panel"><div class="row"><h2 id="title"></h2><input id="search" class="end" type="search" placeholder="名前やタイトルで検索" aria-label="検索"><select id="filter" aria-label="絞り込み"></select><button id="csv">CSV出力 ↓</button></div><div id="content"></div></section>
+<dialog><form id="edit"><h2 id="caption"></h2><div id="inputs"></div><p id="modalError" role="alert"></p><div class="row"><button type="button" id="cancel">キャンセル</button><button class="primary end">保存</button></div></form></dialog></main>
+<script>
+const $=id=>document.getElementById(id), nav=document.querySelector('nav'),dlg=document.querySelector('dialog');
+const esc=x=>String(x??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'), tag=(s,bad=false)=>'<span class="tag '+(bad?'warn':'')+'">'+esc(s)+'</span>';
+const pages=['提出状況','学生','チーム','提出物','評価','授業設定'],cats=['取扱説明書','創作'];
+let exactTeam="",data,page=0,rows=[],busy=false;
+const team=id=>data.teams.find(t=>t.id===id), members=t=>data.students.filter(s=>s.teamId===t.id), works=t=>data.works.filter(w=>w.teamId===t.id), count=(t,c)=>works(t).filter(w=>w.category===c).length;
+function call(q=null){
+ if(busy)return;busy=true;
+ const lock=b=>document.querySelectorAll('button,input,select,textarea').forEach(el=>el.disabled=b);
+ lock(true);$('modalError').textContent='';$('notice').textContent=q?'保存中…':'読み込み中…';
+ google.script.run.withFailureHandler(err=>{busy=false;lock(false);$('notice').textContent=err.message;$('modalError').textContent=err.message})
+ .withSuccessHandler(d=>{busy=false;lock(false);if(q){dlg.close();call();return}
+ data=d;$('notice').textContent='';$('course').textContent=d.config[0];$('sheet').href=d.url;$('sheet').hidden=false;$('stamp').textContent='更新 '+d.now+' JST';
+ const n=d.teams.length,r=d.students.filter(s=>s.registered).length;
+ $('cards').innerHTML=[['登録済みの学生',r+' 人','未所属 '+d.students.filter(s=>s.registered&&!s.teamId).length+' 人'],['チーム',n+' 組','提出物 '+d.works.length+' 件'],...cats.map(c=>{const k=d.teams.filter(t=>count(t,c)).length;return [c+'の提出',n?Math.round(k*100/n)+'%':'—',k+' / '+n+' 組',k]})].map(([a,b,c,k])=>'<div class="card">'+a+'<strong>'+b+'</strong>'+c+(k==null?'':'<progress value="'+k+'" max="'+(n||1)+'"></progress>')+'</div>').join('');
+ change(page,true)}).teacher(q)
+}
+function opts(list,v){return list.map(x=>{const [id,name]=Array.isArray(x)?x:[x,x];return '<option value="'+esc(id)+'" '+(v===id?'selected':'')+'>'+esc(name)+'</option>'}).join('')}
+function change(p,keep=false){
+ if(!keep)exactTeam="";page=p;$('panel').hidden=false;nav.innerHTML=pages.map((x,i)=>'<button class="'+(p===i?'active':'')+'" data-page="'+i+'">'+x+'</button>').join('');
+ $('title').textContent=pages[p];if(!keep)$('search').value='';
+ const list=[['すべて','未提出あり','取説が未提出','創作が未提出','締切後あり','両方提出済'],['すべて','未所属','未登録'],[],['すべて',...cats,'締切後'],['すべて','未採点','採点済'],[]][p];
+ $('filter').innerHTML=opts(list,keep?$('filter').value:'');$('filter').hidden=!list.length;
+ $('csv').hidden=$('search').hidden=p===5;render()
+}
+const act=(title,mode,id)=>'<button data-mode="'+mode+'" data-id="'+esc(id)+'">'+title+'</button>';
+function render(){
+ if(!data)return;
+ const d=data,out=$('content'),q=$('search').value.trim().toLowerCase(),f=$('filter').selectedIndex;
+ rows=[];let html='',head=[['チーム','メンバー','取扱説明書','創作','締切後','詳細'],['学籍番号','氏名','学科・学年','チーム','役割','登録','管理'],['チーム','形態','メンバー・役割','プロダクト','概要','管理'],['チーム','種別','作品・説明','提出者','提出日時','ファイル・URL'],['チーム','メンバー','提出数','点数','コメント','管理']][page];
+ if(page===5){
+ out.innerHTML='<div id="settings"><p>締切は日本時間で入力します（例 2027/01/20 23:59）。空欄なら締切なしです。ファイルの共有設定は次回の提出から適用されます。</p><form id="config">'+d.fields.map((x,i)=>field(x,'v'+i,d.config[i],d.options[i])).join('')+'<button class="primary">設定を保存</button></form></div>';
+ $('config').onsubmit=e=>{e.preventDefault();const values=d.fields.map((_,i)=>e.target.elements['v'+i].value.trim());if(confirm('学生サイトの授業設定を更新しますか？'))call({action:'config',values,prev:d.config})};return}
+ rows.push(head);
+ function add(arr,special={}){
+ if(!exactTeam&&!arr.join(' ').toLowerCase().includes(q))return;
+ rows.push(arr);html+='<tr>'+arr.map((x,i)=>'<td class="note">'+(special[i]??esc(x))+'</td>').join('')+'</tr>'}
+ if(page===1)d.students.forEach(s=>{
+ if((f===1&&s.teamId)||(f===2&&s.registered))return;
+ add([s.sid,s.name,s.dept,team(s.teamId)?.name||'未所属',s.role,s.registered?'登録済':'未登録',''],{6:s.uid?act('編集','student',s.uid):'登録待ち'})});
+ if(page===3)d.works.forEach(w=>{
+ if(exactTeam&&w.teamId!==exactTeam)return;if((f===3&&!w.late)||(f===1||f===2)&&w.category!==cats[f-1])return;
+ const url=/^https?:\/\//i.test(w.url)?'<a rel="noopener noreferrer" href="'+esc(w.url)+'">開く ↗</a>':'';
+ add([team(w.teamId)?.name||w.teamName,w.category,w.title+'\n'+w.note,w.uploader,w.createdAt+(w.late?' 締切後':''),w.url],{5:url+(w.fileId?'<br><a rel="noopener noreferrer" href="https://drive.google.com/uc?export=download&amp;id='+encodeURIComponent(w.fileId)+'">ダウンロード</a>':'')})});
+ d.teams.forEach(t=>{
+ const names=members(t).map(s=>s.name).join('、'),ws=works(t),late=ws.filter(w=>w.late).length,[a,b]=cats.map(c=>count(t,c));
+ if(page===0&&[true,!a||!b,!a,!b,late,a&&b][f]){
+ const status=n=>n?n+' 件':'未提出';
+ add([t.name,names,status(a),status(b),late,''],{2:tag(status(a),!a),3:tag(status(b),!b),4:late?tag(late+' 件',true):'—',5:act('作品','works',t.id)})}
+ if(page===2)add([t.name,t.kind,members(t).map(s=>s.name+'（'+(s.role||'未定')+'）').join('\n'),t.product,t.overview,''],{5:act('編集','team',t.id)});
+ if(page===4&&[true,t.grade[0]==='',t.grade[0]!==''][f])add([t.name,names,ws.length,...t.grade,''],{3:esc(t.grade[0]||'未採点'),5:act('採点','grade',t.id)})});
+ out.innerHTML='<div class="scroll"><table><thead><tr>'+head.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+html+'</tbody></table></div>'+(html?'<small>'+ (rows.length-1)+' 件</small>':'<div class="empty">'+$('dog').innerHTML+(q||f>0?'条件に合うデータはありません。':page===1?'学生の登録を待っています。':page===3?'まだ作品が提出されていません。':'チームが作成されると、ここに表示されます。')+'</div>')
+}
+function field(label,key,v,list){
+ const name=' name="'+key+'" ';
+ return '<label>'+esc(label)+(list?'<select'+name+'>'+opts(list,v)+'</select>':['comment','overview'].includes(key)?'<textarea'+name+'>'+esc(v)+'</textarea>':'<input'+name+'value="'+esc(v)+'" '+(key==='score'?'type="number" min="0" max="100" step="any"':'')+'>')+'</label>'
+}
+$('content').onclick=e=>{
+ const {mode:action,id}=e.target.dataset;if(!action)return;
+ const t=team(id),s=data.students.find(x=>x.uid===id);
+ if(action==='works'){change(3);exactTeam=t.id;$('search').value=t.name;render();return}
+ const q={action,id};let html='';
+ $('caption').textContent=action==='student'?s.name+' ｜ '+s.sid:t.name;
+ if(action==='student'){
+ Object.assign(q,{before:s.teamId,oldRole:s.role,sid:s.sid});
+ html=field('所属チーム','teamId',s.teamId,[['','未所属'],...data.teams.map(x=>[x.id,x.name])])+field('役割','role',s.role)+'<p>移動しても作品と評価は元のチームに残ります。最後のメンバーは移動できません。</p>'+(s.registered?'<button class="danger" type="button" id="resetPin">暗証番号をリセット</button>':'')
+ }else if(action==='team'){
+ q.prev=[t.name,t.product,t.overview];html=field('チーム名','name',t.name)+field('プロダクト名','product',t.product)+field('概要','overview',t.overview)+'<p>所属と役割は「学生」で変更できます。</p>'
+ }else{
+ q.prev=t.grade;html='<p>教員専用の記録です。学生には表示されません。</p>'+works(t).map(w=>/^https?:\/\//i.test(w.url)?'<div><a rel="noopener noreferrer" href="'+esc(w.url)+'">'+esc(w.category+' ｜ '+w.title)+' ↗</a></div>':'').join('')+field('点数（100点満点・空欄は未採点）','score',t.grade[0])+field('コメント','comment',t.grade[1])
+ }
+ $('inputs').innerHTML=html;$('modalError').textContent='';
+ if($('resetPin'))$('resetPin').onclick=()=>{if(confirm(s.name+' さんの暗証番号をリセットしますか？ 再登録が必要になります。'))call({...q,action:'pin'})};
+ $('edit').onsubmit=ev=>{ev.preventDefault();call({...q,...Object.fromEntries(new FormData(ev.target))})};dlg.showModal()
+};
+nav.onclick=e=>{if(e.target.dataset.page!=null)change(+e.target.dataset.page)};
+$('search').oninput=()=>{exactTeam='';render()};$('filter').onchange=render;$('cancel').onclick=()=>dlg.close();$('reload').onclick=()=>call();
+$('csv').onclick=()=>{
+ const cell=x=>{let v=String(x);if(/^[\s\u0000-\u001f]*[=+\-@＝＋－＠]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'};
+ const csv=rows.map(r=>(['管理','詳細'].includes(rows[0].at(-1))?r.slice(0,-1):r).map(cell).join(',')).join('\r\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));a.download='しばチーム_'+pages[page]+'.csv';a.target='_self';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+};
+call();
+</script></body></html>
