@@ -1,0 +1,11 @@
+<svg viewBox="0 0 204 200" class="shiba shiba-head" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><g transform="translate(100 110) rotate(0) scale(1.5)">
+    <path d="M-46-14C-52-38-48-60-41-63C-34-65-18-52-12-42Z M46-14C52-38 48-60 41-63C34-65 18-52 12-42Z" fill="#E8A055"></path>
+    <path d="M-40-30C-43-43-41-52-38-53C-33-53-26-46-22-40Z M40-30C43-43 41-52 38-53C33-53 26-46 22-40Z" fill="#F2B8A0"></path>
+    <path d="M0-46C32-46 50-28 53-2C56 24 34 42 0 42C-34 42-56 24-53-2C-50-28-32-46 0-46Z" fill="#E8A055"></path>
+    <path d="M-53 2C-44-4-32-1-25 7C-20 0-12-6 0-6C12-6 20 0 25 7C32-1 44-4 53 2C54 26 33 42 0 42C-33 42-54 26-53 2Z" fill="#FFF7EA"></path>
+    <ellipse cx="-20" cy="-23" rx="7" ry="4.5" fill="#FFF7EA" transform="rotate(-14-20-23)"></ellipse><ellipse cx="20" cy="-23" rx="7" ry="4.5" fill="#FFF7EA" transform="rotate(14 20-23)"></ellipse>
+    <ellipse cx="-36" cy="15" rx="8" ry="5" fill="#F6A58F" opacity=".65"></ellipse><ellipse cx="36" cy="15" rx="8" ry="5" fill="#F6A58F" opacity=".65"></ellipse>
+    <ellipse cx="-22" cy="-5" rx="5.4" ry="6.6" fill="#43291B"></ellipse><ellipse cx="22" cy="-5" rx="5.4" ry="6.6" fill="#43291B"></ellipse><circle cx="-20" cy="-8" r="2" fill="#fff"></circle><circle cx="24" cy="-8" r="2" fill="#fff"></circle>
+    
+    <path d="M-13 14Q-7 21 0 14Q7 21 13 14" fill="none" stroke="#43291B" stroke-width="3" stroke-linecap="round"></path>
+    <path d="M-7 4Q0 1 7 4Q7 11 0 13Q-7 11-7 4Z" fill="#43291B"></path></g></svg>
